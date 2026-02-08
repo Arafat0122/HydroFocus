@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "Dev Water Reminder",
+    "version": "1.0.0",
+    "description": "Reminds developers to drink water while coding",
+    "permissions": [
+        "alarms",
+        "notifications",
+        "storage",
+        "offscreen",
+        "scripting",
+        "tabs"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "icons": {
+        "128": "icon.png"
+    }
+}

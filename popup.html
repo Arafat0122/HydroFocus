@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container" id="app-container">
+        <header>
+            <div class="header-text">
+                <h3>HydroFocus</h3>
+                <span class="version">v1.0</span>
+            </div>
+        </header>
+
+        <div class="status-card">
+            <div class="status-header">
+                <span class="dot"></span>
+                <span id="status-text">System Idle</span>
+            </div>
+            <div class="pulse-ring"></div>
+        </div>
+
+        <div class="controls">
+            <div class="input-group">
+                <label for="interval">REFRESH_RATE</label>
+                <div class="select-wrapper">
+                    <select id="interval">
+                        <option value="1">Every 1 minute</option>
+                        <option value="30">Every 30 minutes</option>
+                        <option value="45">Every 45 minutes</option>
+                        <option value="60">Every 60 minutes</option>
+                    </select>
+                    <span class="chevron"></span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="start" class="btn-primary">INITIALIZE</button>
+                <button id="stop" class="btn-secondary">TERMINATE</button>
+            </div>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>

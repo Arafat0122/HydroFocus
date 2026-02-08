@@ -1,0 +1,215 @@
+:root {
+    --bg-main: #0b0f1a;
+    --bg-card: #1e293b;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.3);
+    --text-main: #f1f5f9;
+    --text-dim: #64748b;
+    --success: #10b981;
+    --danger: #f43f5e;
+    --ui-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+    width: 280px;
+    margin: 0;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'JetBrains Mono', 'Cascadia Code', monospace;
+    /* Dev favorite */
+    overflow: hidden;
+}
+
+.container {
+    padding: 24px 20px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.header-text h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.version {
+    font-size: 10px;
+    color: var(--text-dim);
+}
+
+.icon-bg {
+    font-size: 18px;
+    background: var(--accent-glow);
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+/* Status Card Styling */
+.status-card {
+    background: linear-gradient(145deg, #1e293b, #111827);
+    border: 1px solid var(--ui-border);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.status-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: var(--text-dim);
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+#status-text {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+/* Active State Styles */
+.active .dot {
+    background: var(--success);
+    box-shadow: 0 0 8px var(--success);
+}
+
+.active #status-text {
+    color: var(--text-main);
+}
+
+.active .status-card {
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* Improved Selector */
+.input-group label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.select-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+select {
+    width: 100%;
+    appearance: none;
+    padding: 12px 14px;
+    background: #020617;
+    color: var(--text-main);
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.chevron {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 5px;
+    background-color: var(--text-dim);
+    clip-path: polygon(100% 0%, 0% 0%, 50% 100%);
+    pointer-events: none;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #082f49;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+}
+
+.btn-primary:hover {
+    background: #7dd3fc;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(56, 189, 248, 0.3);
+}
+
+.btn-secondary {
+    background: #334155;
+    color: #cbd5e1;
+}
+
+.btn-secondary:hover {
+    background: #475569;
+}
+
+button:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* Pulse Animation */
+.active .pulse-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid var(--success);
+    border-radius: 14px;
+    animation: pulse 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.05);
+        opacity: 0;
+    }
+}
